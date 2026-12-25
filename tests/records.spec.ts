@@ -1,0 +1,110 @@
+import { test, expect, type Page } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+async function enter(page: Page, role: string) {
+  await page.goto('/')
+  await page.getByText(role, { exact: true }).click()
+  if (role === 'Admin') {
+    await page.locator('[name=email]').fill(process.env.ADMIN_EMAIL!)
+    await page
+      .locator('[name=password]')
+      .fill(process.env.ADMIN_INITIAL_PASSWORD!)
+  } else {
+    await page.locator('[name=name]').fill('River')
+    await page.locator('[name=email]').fill(randomUUID() + '@example.org')
+  }
+  await page.getByText('Sign in', { exact: true }).click()
+  await expect(page.getByText('Leads by status')).toBeVisible()
+}
+test('Editor creates, edits and converts a lead into linked records', async ({
+  page,
+}) => {
+  await enter(page, 'Editor')
+  await page.goto('/leads')
+  const name = 'Test ' + randomUUID().slice(0, 6)
+  const form = page.getByRole('dialog')
+  await page.getByText('New Lead', { exact: true }).click()
+  await form.locator('[name=lastName]').fill(name)
+  await form.locator('[name=company]').fill(name + ' Co')
+  await form.getByText('Save').click()
+  await expect(page.getByText('Lead saved.')).toBeVisible()
+  await page.getByText('Edit', { exact: true }).click()
+  await form.locator('[name=status]').selectOption('Qualified')
+  await form.getByText('Save').click()
+  await expect(page.getByText('Delete', { exact: true })).toHaveCount(0)
+  await page.getByText('Convert', { exact: true }).click()
+  await form.getByLabel('Create opportunity').check()
+  await form.getByLabel('Amount *').fill('4500')
+  await form.getByLabel('Probability *').fill('50')
+  await form.getByRole('button', { name: 'Convert lead' }).click()
+  await expect(page.getByText('Converted records')).toBeVisible()
+  await page.getByRole('link', { name: name + ' Co', exact: true }).click()
+  await expect(page.getByText('Contacts (1)')).toBeVisible()
+  await page.getByRole('link', { name: name + ' Co expansion' }).click()
+  await expect(page.getByText('$2,250.00')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('$2,250.00')).toBeVisible()
+})
+test('mobile Admin creates, finds and deletes an account', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await enter(page, 'Admin')
+  await page.goto('/accounts')
+  const name = 'Orchid ' + randomUUID().slice(0, 5)
+  await page.getByRole('button', { name: 'New Account' }).click()
+  await page.locator('[name=name]').fill(name)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Account saved.')).toBeVisible()
+  await page.goto('/accounts')
+  await page.getByLabel('Search Accounts').fill(name)
+  await page.getByRole('button', { name, exact: true }).click()
+  await expect(page.getByRole('heading', { name })).toBeVisible()
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375)
+  await page.getByRole('button', { name: 'Delete', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirm delete' }).click()
+  await expect(page.getByText('Account deleted.')).toBeVisible()
+})
+test('Viewer can search but has no record actions', async ({ page }) => {
+  await enter(page, 'Viewer')
+  await page.goto('/contacts')
+  await page.getByLabel('Search Contacts').fill(randomUUID())
+  await expect(page.getByText('No contacts found')).toBeVisible()
+  await expect(page.getByText('New Contact')).toHaveCount(0)
+})
+test('Admin loads demo records and creates a contact and opportunity with relationships', async ({
+  page,
+}) => {
+  await enter(page, 'Admin')
+  await page.goto('/setup')
+  await page.getByRole('button', { name: 'Load demo data' }).click()
+  await expect(page.getByText(/fictional records|already loaded/)).toBeVisible()
+  await page.goto('/home')
+  await page.getByRole('link', { name: 'New Contact' }).click()
+  const form = page.getByRole('dialog')
+  const name = 'Fable' + randomUUID().slice(0, 6)
+  await form.locator('[name=lastName]').fill(name)
+  await form.getByPlaceholder('Search accounts').fill('Aster Quay')
+  await form
+    .locator('select[name=accountId]')
+    .selectOption({ label: 'Aster Quay' })
+  await form.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Contact saved.')).toBeVisible()
+  await page.goto('/opportunities')
+  await page.getByRole('button', { name: 'New Opportunity' }).click()
+  await form.locator('[name=name]').fill(name + ' deal')
+  await form.getByPlaceholder('Search accounts').fill('Aster Quay')
+  await form
+    .locator('select[name=accountId]')
+    .selectOption({ label: 'Aster Quay' })
+  await form.getByPlaceholder('Search contacts').fill(name)
+  await form
+    .locator('select[name=primaryContactId]')
+    .selectOption({ label: name + ' · Aster Quay' })
+  await form.locator('[name=amount]').fill('2000')
+  await form.locator('[name=probability]').fill('30')
+  await form.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Opportunity saved.')).toBeVisible()
+  await expect(page.getByText('$600.00')).toBeVisible()
+  await page.getByRole('link', { name, exact: true }).click()
+  await expect(page.getByText('Opportunities (1)')).toBeVisible()
+})

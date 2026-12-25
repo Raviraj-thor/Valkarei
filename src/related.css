@@ -1,0 +1,41 @@
+.crm .picker {
+  min-width: 0;
+  max-width: 100%;
+}
+.crm .picker label {
+  margin: 0;
+}
+.crm .picker :is(input, select) {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  height: 40px;
+  padding: 8px 10px;
+  margin: 5px 0;
+}
+.crm .picker small {
+  display: block;
+}
+.crm .related {
+  min-width: 0;
+  overflow: auto;
+}
+.crm .related table {
+  table-layout: fixed;
+  white-space: normal;
+}
+.crm .related :is(td, th) {
+  padding: 10px 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: none;
+}
+.crm .related :is(th, td):last-child {
+  width: 100px;
+}
+.crm .related input {
+  height: 37px;
+}
+.crm .related h3 {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,51 @@
+.objects .bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.objects .bar > :first-child {
+  margin-right: auto;
+}
+.objects [role='status'] {
+  margin: 12px 0;
+  color: #047857;
+}
+.objects .crm-form label:has(input[type='checkbox']) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.objects select[multiple] {
+  min-height: 110px;
+}
+.objects input[readonly] {
+  background: #f4f6f9 !important;
+  color: #51627c;
+}
+.objects .crm-form small {
+  font-weight: 400;
+}
+.objects dd {
+  white-space: pre-wrap;
+}
+aside nav a span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.objects th button {
+  white-space: nowrap;
+}
+.objects td {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.objects .controls select {
+  max-width: 100%;
+}
+.objects h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,59 @@
+{
+  "name": "valkarei-crm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src server tests",
+    "test": "node test-run.mjs",
+    "e2e": "node test-run.mjs browser",
+    "format": "prettier --write src server tests *.ts *.js *.json *.md index.html",
+    "db:start": "node local-db.mjs",
+    "db:stop": "node local-db.mjs stop",
+    "db:seed": "tsx server/seed.ts",
+    "db:init": "prisma generate && prisma migrate deploy && tsx server/seed.ts",
+    "db:seed-demo": "tsx server/seed-demo.ts"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@fontsource-variable/inter": "^5",
+    "@prisma/client": "6.19.0",
+    "@xyflow/react": "^13.1.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17",
+    "express": "^5",
+    "express-rate-limit": "^8.7.6",
+    "lucide-react": "^0.545.0",
+    "nodemailer": "^11.1.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1",
+    "@tailwindcss/vite": "4",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "5",
+    "@types/node": "24",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@vitejs/plugin-react": "5",
+    "concurrently": "9",
+    "eslint": "9",
+    "prettier": "3",
+    "prisma": "6.19.0",
+    "tailwindcss": "4",
+    "tsx": "4",
+    "typescript": "5",
+    "typescript-eslint": "8",
+    "vite": "7",
+    "vitest": "4"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "^17.12.0-beta.19"
+  }
+}

@@ -1,0 +1,637 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  reports            Report[]           @relation("ReportCreator")
+  reportChanges      Report[]           @relation("ReportEditor")
+  boards             Dashboard[]        @relation("BoardCreator")
+  boardChanges       Dashboard[]        @relation("BoardEditor")
+  reportViews        ReportView[]
+  createdFlows       Flow[]             @relation("FlowCreator")
+  changedFlows       Flow[]             @relation("FlowModifier")
+  flowVersions       FlowVersion[]
+  runs               FlowExecution[]
+  work               FlowItem[]
+  madePages          BuilderPage[]      @relation("Maker")
+  editedPages        BuilderPage[]      @relation("Modifier")
+  publications       BuilderRelease[]
+  recentViews        RecentView[]
+  leads              Lead[]
+  accounts           Account[]
+  contacts           Contact[]
+  opportunities      Opportunity[]
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  name               String
+  roleId             String
+  role               Role               @relation(fields: [roleId], references: [id])
+  records            CrmRecord[]
+  events             AuditLog[]
+  passwordHash       String?
+  authenticationType AuthenticationType
+  isActive           Boolean            @default(true)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  lastLoginAt        DateTime?
+  sessions           Session[]
+
+  @@index([roleId, isActive])
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        RoleName     @unique
+  users       User[]
+  permissions Permission[]
+}
+
+model Permission {
+  key   String @id
+  roles Role[]
+}
+
+model CustomObject {
+  reportDefinitions Report[]
+  flows             Flow[]
+  pages             BuilderPage[]
+  layouts           PageLayout[]
+  demoData          Boolean        @default(false)
+  outgoing          Relationship[] @relation("sourceObject")
+  incoming          Relationship[] @relation("targetObject")
+  label             String         @default("")
+  plural            String         @default("")
+  description       String         @default("")
+  enabled           Boolean        @default(true)
+  navigation        Boolean        @default(true)
+  searchable        Boolean        @default(true)
+  reports           Boolean        @default(false)
+  sequence          Int            @default(0)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @default(now()) @updatedAt
+  id                String         @id @default(cuid())
+  key               String         @unique
+  fields            CustomField[]
+  records           CrmRecord[]
+}
+
+model CustomField {
+  label        String       @default("")
+  description  String       @default("")
+  help         String       @default("")
+  required     Boolean      @default(false)
+  unique       Boolean      @default(false)
+  visible      Boolean      @default(true)
+  enabled      Boolean      @default(true)
+  searchable   Boolean      @default(false)
+  options      String[]     @default([])
+  defaultValue Json?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now()) @updatedAt
+  id           String       @id @default(cuid())
+  key          String
+  kind         String
+  objectId     String
+  object       CustomObject @relation(fields: [objectId], references: [id])
+
+  @@unique([objectId, key])
+}
+
+model CrmRecord {
+  demoData  Boolean      @default(false)
+  demoKey   String?      @unique
+  links     RecordLink[] @relation("child")
+  incoming  RecordLink[] @relation("parent")
+  createdAt DateTime     @default(now())
+  id        String       @id @default(cuid())
+  ownerId   String
+  owner     User         @relation(fields: [ownerId], references: [id])
+  objectId  String
+  object    CustomObject @relation(fields: [objectId], references: [id])
+  values    Json
+  updatedAt DateTime     @updatedAt
+
+  @@index([objectId, updatedAt, id])
+  @@index([values], type: Gin)
+}
+
+enum RoleName {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum AuthenticationType {
+  PASSWORD
+  DEMO
+}
+
+enum Action {
+  LEAD_CONVERSION
+  LOGIN
+  LOGIN_FAILED
+  LOGOUT
+  CREATE
+  UPDATE
+  DELETE
+  ROLE_CHANGE
+  PERMISSION_CHANGE
+  CONFIGURATION_CHANGE
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id                String    @id @default(cuid())
+  userId            String?
+  user              User?     @relation(fields: [userId], references: [id])
+  userNameSnapshot  String?
+  userEmailSnapshot String?
+  roleSnapshot      RoleName?
+  action            Action
+  module            String
+  recordId          String?
+  recordName        String?
+  beforeValues      Json?
+  afterValues       Json?
+  changeSummary     String
+  timestamp         DateTime  @default(now())
+  requestId         String
+
+  @@index([timestamp, id])
+  @@index([userId, timestamp])
+  @@index([requestId])
+}
+
+model Lead {
+  incoming               RecordLink[]
+  id                     String       @id @default(cuid())
+  firstName              String?
+  lastName               String
+  company                String
+  title                  String?
+  email                  String?
+  phone                  String?
+  mobile                 String?
+  website                String?
+  industry               String?
+  annualRevenue          Decimal?     @db.Decimal(16, 2)
+  numberOfEmployees      Int?
+  leadSource             String?
+  status                 String       @default("New")
+  rating                 String?
+  description            String?
+  ownerId                String
+  owner                  User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+  demoData               Boolean      @default(false)
+  demoKey                String?      @unique
+  convertedAccountId     String?
+  convertedContactId     String?
+  convertedOpportunityId String?
+  convertedAccount       Account?     @relation(fields: [convertedAccountId], references: [id], onDelete: Restrict)
+  convertedContact       Contact?     @relation(fields: [convertedContactId], references: [id], onDelete: Restrict)
+  convertedOpportunity   Opportunity? @relation(fields: [convertedOpportunityId], references: [id], onDelete: Restrict)
+
+  @@index([convertedAccountId])
+  @@index([convertedContactId])
+  @@index([convertedOpportunityId])
+  @@index([status, leadSource, rating])
+  @@index([lastName, firstName])
+  @@index([ownerId])
+  @@index([updatedAt, id])
+}
+
+model Account {
+  incoming          RecordLink[]
+  id                String        @id @default(cuid())
+  name              String
+  accountNumber     String?       @unique
+  website           String?
+  phone             String?
+  industry          String?
+  annualRevenue     Decimal?      @db.Decimal(16, 2)
+  numberOfEmployees Int?
+  ownership         String?
+  type              String?
+  billingStreet     String?
+  billingCity       String?
+  billingState      String?
+  billingPostalCode String?
+  billingCountry    String?
+  description       String?
+  ownerId           String
+  owner             User          @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  demoData          Boolean       @default(false)
+  demoKey           String?       @unique
+  contacts          Contact[]
+  opportunities     Opportunity[]
+  convertedLeads    Lead[]
+
+  @@index([name])
+  @@index([ownerId])
+  @@index([updatedAt, id])
+}
+
+model Contact {
+  incoming          RecordLink[]
+  id                String        @id @default(cuid())
+  firstName         String?
+  lastName          String
+  email             String?
+  phone             String?
+  mobile            String?
+  title             String?
+  department        String?
+  accountId         String?
+  mailingStreet     String?
+  mailingCity       String?
+  mailingState      String?
+  mailingPostalCode String?
+  mailingCountry    String?
+  description       String?
+  ownerId           String
+  owner             User          @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  demoData          Boolean       @default(false)
+  demoKey           String?       @unique
+  account           Account?      @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  opportunities     Opportunity[]
+  convertedLeads    Lead[]
+
+  @@index([accountId])
+  @@index([lastName, firstName])
+  @@index([ownerId])
+  @@index([updatedAt, id])
+}
+
+model Opportunity {
+  incoming         RecordLink[]
+  id               String       @id @default(cuid())
+  name             String
+  accountId        String?
+  primaryContactId String?
+  amount           Decimal      @default(0) @db.Decimal(16, 2)
+  stage            String       @default("Prospecting")
+  probability      Int          @default(0)
+  closeDate        DateTime?    @db.Date
+  leadSource       String?
+  type             String?
+  nextStep         String?
+  description      String?
+  ownerId          String
+  owner            User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  demoData         Boolean      @default(false)
+  demoKey          String?      @unique
+  expectedRevenue  Decimal      @default(0) @db.Decimal(16, 2)
+  account          Account?     @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  primaryContact   Contact?     @relation(fields: [primaryContactId], references: [id], onDelete: Restrict)
+  convertedLeads   Lead[]
+
+  @@index([accountId])
+  @@index([primaryContactId])
+  @@index([stage, type])
+  @@index([closeDate])
+  @@index([ownerId])
+  @@index([updatedAt, id])
+}
+
+enum RelationKind {
+  LOOKUP
+  MASTER_DETAIL
+}
+
+enum DeletionPolicy {
+  RESTRICT
+  SET_NULL
+}
+
+model Relationship {
+  id           String         @id @default(cuid())
+  sourceId     String
+  source       CustomObject   @relation("sourceObject", fields: [sourceId], references: [id], onDelete: Restrict)
+  target       String
+  targetId     String?
+  targetObject CustomObject?  @relation("targetObject", fields: [targetId], references: [id], onDelete: Restrict)
+  label        String
+  key          String
+  kind         RelationKind
+  required     Boolean        @default(false)
+  enabled      Boolean        @default(true)
+  multiple     Boolean        @default(true)
+  policy       DeletionPolicy @default(RESTRICT)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  links        RecordLink[]
+
+  @@unique([sourceId, key])
+  @@index([target, enabled])
+  @@index([targetId])
+}
+
+model RecordLink {
+  relationshipId String
+  relationship   Relationship @relation(fields: [relationshipId], references: [id], onDelete: Restrict)
+  childId        String
+  child          CrmRecord    @relation("child", fields: [childId], references: [id], onDelete: Cascade)
+  parentId       String?
+  parent         CrmRecord?   @relation("parent", fields: [parentId], references: [id], onDelete: Restrict)
+  accountId      String?
+  account        Account?     @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  contactId      String?
+  contact        Contact?     @relation(fields: [contactId], references: [id], onDelete: Restrict)
+  leadId         String?
+  lead           Lead?        @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  opportunityId  String?
+  opportunity    Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: Restrict)
+
+  @@id([relationshipId, childId])
+  @@index([childId])
+  @@index([parentId])
+  @@index([leadId])
+  @@index([accountId])
+  @@index([contactId])
+  @@index([opportunityId])
+}
+
+model RecentView {
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  module   String
+  recordId String
+  viewedAt DateTime @default(now())
+
+  @@id([userId, module, recordId])
+  @@index([userId, viewedAt])
+}
+
+model PageLayout {
+  id         String          @id @default(cuid())
+  objectKey  String
+  customId   String?
+  custom     CustomObject?   @relation(fields: [customId], references: [id], onDelete: Restrict)
+  name       String
+  active     Boolean         @default(true)
+  defaultFor String?         @unique
+  version    Int             @default(1)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  sections   LayoutSection[]
+
+  @@unique([objectKey, name])
+}
+
+model LayoutSection {
+  layoutId String
+  layout   PageLayout             @relation(fields: [layoutId], references: [id], onDelete: Cascade)
+  position Int
+  title    String
+  columns  Int
+  fields   LayoutFieldPlacement[]
+
+  @@id([layoutId, position])
+}
+
+model LayoutFieldPlacement {
+  layoutId     String
+  sectionIndex Int
+  section      LayoutSection @relation(fields: [layoutId, sectionIndex], references: [layoutId, position], onDelete: Cascade)
+  key          String
+  position     Int
+  column       Int
+  label        String
+  required     Boolean
+  readOnly     Boolean
+  visible      Boolean
+
+  @@id([layoutId, key])
+  @@unique([layoutId, sectionIndex, position])
+}
+
+enum BuilderKind {
+  HOME
+  RECORD
+  LIST
+  APP
+}
+
+model BuilderPage {
+  id          String           @id @default(cuid())
+  name        String
+  kind        BuilderKind
+  target      String?
+  customId    String?
+  custom      CustomObject?    @relation(fields: [customId], references: [id], onDelete: Restrict)
+  draft       Json
+  version     Int              @default(1)
+  slot        String?          @unique
+  liveVersion Int?
+  createdBy   String
+  creator     User             @relation("Maker", fields: [createdBy], references: [id], onDelete: Restrict)
+  modifiedBy  String
+  modifier    User             @relation("Modifier", fields: [modifiedBy], references: [id], onDelete: Restrict)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  releases    BuilderRelease[]
+
+  @@index([kind, target])
+  @@index([updatedAt])
+}
+
+model BuilderRelease {
+  pageId      String
+  page        BuilderPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  version     Int
+  snapshot    Json
+  activatedAt DateTime    @default(now())
+  activatedBy String
+  actor       User        @relation(fields: [activatedBy], references: [id], onDelete: Restrict)
+
+  @@id([pageId, version])
+}
+
+enum FlowType {
+  RECORD
+  SCHEDULED
+  MANUAL
+  SCREEN
+}
+
+enum RunState {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model Flow {
+  id         String        @id @default(cuid())
+  name       String
+  type       FlowType
+  target     String
+  customId   String?
+  custom     CustomObject? @relation(fields: [customId], references: [id], onDelete: Restrict)
+  draft      Json
+  version    Int           @default(1)
+  active     Int?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?
+  creatorId  String
+  creator    User          @relation("FlowCreator", fields: [creatorId], references: [id])
+  modifierId String
+  modifier   User          @relation("FlowModifier", fields: [modifierId], references: [id])
+  versions   FlowVersion[]
+  schedule   FlowSchedule?
+
+  @@index([type, target, active])
+}
+
+model FlowVersion {
+  flowId     String
+  flow       Flow            @relation(fields: [flowId], references: [id])
+  version    Int
+  definition Json
+  authorId   String
+  author     User            @relation(fields: [authorId], references: [id])
+  published  DateTime        @default(now())
+  executions FlowExecution[]
+
+  @@id([flowId, version])
+}
+
+model FlowSchedule {
+  flowId  String    @id
+  flow    Flow      @relation(fields: [flowId], references: [id])
+  nextAt  DateTime?
+  minutes Int
+  cursor  String?
+
+  @@index([nextAt])
+}
+
+model FlowExecution {
+  id        String      @id @default(cuid())
+  flowId    String
+  version   Int
+  release   FlowVersion @relation(fields: [flowId, version], references: [flowId, version])
+  actorId   String
+  actor     User        @relation(fields: [actorId], references: [id])
+  event     String
+  eventKey  String
+  recordId  String
+  state     RunState    @default(QUEUED)
+  queuedAt  DateTime    @default(now())
+  readyAt   DateTime    @default(now())
+  startedAt DateTime?
+  endedAt   DateTime?
+  retries   Int         @default(0)
+  steps     String[]
+  reason    String?
+  payload   Json?
+  items     FlowItem[]
+
+  @@unique([flowId, eventKey])
+  @@index([state, readyAt])
+  @@index([flowId, queuedAt])
+}
+
+model FlowItem {
+  id          String        @id @default(cuid())
+  executionId String
+  execution   FlowExecution @relation(fields: [executionId], references: [id])
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+  kind        String
+  message     String
+  createdAt   DateTime      @default(now())
+  done        Boolean       @default(false)
+
+  @@index([userId, kind, createdAt])
+}
+
+model Report {
+  id         String            @id @default(cuid())
+  name       String
+  target     String
+  customId   String?
+  custom     CustomObject?     @relation(fields: [customId], references: [id], onDelete: Restrict)
+  audience   String
+  definition Json
+  version    Int               @default(1)
+  creatorId  String
+  creator    User              @relation("ReportCreator", fields: [creatorId], references: [id])
+  modifierId String
+  modifier   User              @relation("ReportEditor", fields: [modifierId], references: [id])
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  views      ReportView[]
+  widgets    DashboardWidget[]
+
+  @@index([audience, target])
+  @@index([creatorId])
+}
+
+model ReportView {
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reportId String
+  report   Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  viewedAt DateTime @default(now())
+
+  @@id([userId, reportId])
+  @@index([userId, viewedAt])
+}
+
+model Dashboard {
+  id         String            @id @default(cuid())
+  name       String
+  kind       String
+  active     Boolean
+  audience   String
+  defaultFor String?           @unique
+  version    Int               @default(1)
+  creatorId  String
+  creator    User              @relation("BoardCreator", fields: [creatorId], references: [id])
+  modifierId String
+  modifier   User              @relation("BoardEditor", fields: [modifierId], references: [id])
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  widgets    DashboardWidget[]
+
+  @@index([active, audience])
+}
+
+model DashboardWidget {
+  boardId  String
+  board    Dashboard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  reportId String
+  report   Report    @relation(fields: [reportId], references: [id], onDelete: Restrict)
+  position Int
+  config   Json
+
+  @@id([boardId, position])
+  @@index([reportId])
+}

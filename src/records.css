@@ -1,0 +1,154 @@
+.crm {
+  overflow-wrap: anywhere;
+}
+.crm-btn {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #096ee1;
+  color: white;
+  font-weight: 600;
+}
+.crm-btn:hover {
+  background: #105cc1;
+  color: white;
+}
+.crm-btn.danger {
+  background: #b8273e;
+}
+.crm button:disabled,
+.crm-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.crm select,
+.crm-form textarea,
+.crm-form input:not([type='checkbox']) {
+  background: white;
+  border: 1px solid #ccd6e5;
+  border-radius: 8px;
+  padding: 9px 10px;
+  min-width: 0;
+  min-height: 40px;
+  font-weight: 400;
+}
+.crm .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.controls input {
+  flex: 1 1 210px;
+  height: 41px;
+  min-width: 140px;
+}
+.controls select {
+  max-width: 100%;
+}
+.crm table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 13px;
+}
+.crm :is(th, td) {
+  padding: 15px;
+  border-bottom: 1px solid #e4eaf3;
+}
+.crm th {
+  background: #f8faff;
+  color: #526583;
+  font-weight: 600;
+}
+.crm th button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.crm th svg {
+  width: 13px;
+  color: #8191ab;
+}
+.crm tbody tr:hover {
+  background: #f6faff;
+}
+.crm dt {
+  color: #60718b;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.crm dd {
+  white-space: pre-line;
+}
+.badge {
+  display: inline-block;
+  background: #e8f2ff;
+  color: #1754ae;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 4px 10px;
+}
+.badge:is(
+  [data-state='Converted'],
+  [data-state='Closed Won'],
+  [data-state='Qualified']
+) {
+  background: #dcf8eb;
+  color: #146749;
+}
+.badge:is([data-state='Closed Lost'], [data-state='Hot']) {
+  background: #ffeae8;
+  color: #b3352c;
+}
+.crm dialog {
+  width: min(680px, 94vw);
+  max-height: 88dvh;
+}
+.crm-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.crm-form label {
+  margin: 0;
+}
+.crm-form :is(select, input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.crm-form input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.crm-form footer,
+.crm-form > p {
+  grid-column: 1/-1;
+}
+.crm-form footer {
+  position: sticky;
+  bottom: -20px;
+  background: white;
+  padding: 14px 0;
+  border-top: 1px solid #e0e7f0;
+}
+.crm [role='alert'] {
+  color: #b8273e;
+  padding: 10px;
+}
+@media (max-width: 600px) {
+  .crm-form {
+    grid-template-columns: 1fr;
+  }
+  .controls select {
+    flex: 1 1 145px;
+  }
+  .crm .controls input {
+    flex-basis: 100%;
+  }
+}

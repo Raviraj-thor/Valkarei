@@ -1,0 +1,34 @@
+-- AlterTable
+ALTER TABLE "CustomObject" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "description" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "enabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "label" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "navigation" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "plural" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "reports" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "searchable" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "sequence" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "CustomField" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "defaultValue" JSONB,
+ADD COLUMN     "description" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "enabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "help" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "label" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "options" TEXT[] DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "required" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "searchable" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "unique" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "visible" BOOLEAN NOT NULL DEFAULT true;
+
+-- AlterTable
+ALTER TABLE "CrmRecord" ADD COLUMN     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+-- CreateIndex
+CREATE INDEX "CrmRecord_objectId_updatedAt_id_idx" ON "CrmRecord"("objectId", "updatedAt", "id");
+
+-- CreateIndex
+CREATE INDEX "CrmRecord_values_idx" ON "CrmRecord" USING GIN ("values");
