@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "tsx server/production.ts",
+    "hosted:init": "tsx server/production.ts --bootstrap",
     "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite\"",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src server tests",

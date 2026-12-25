@@ -382,7 +382,7 @@ export async function drain() {
   }))
     await execute(id)
 }
-export function startWorker() {
+export function startWorker(interval = 2000) {
   let busy = false
   return setInterval(async () => {
     if (busy) return
@@ -395,5 +395,5 @@ export function startWorker() {
     } finally {
       busy = false
     }
-  }, 2000).unref()
+  }, interval).unref()
 }

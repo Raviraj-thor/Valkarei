@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import {
+  hosted,
   db,
   email,
   password,
@@ -55,20 +56,28 @@ const demoLimit = rateLimit({ windowMs: 900000, limit: 60 })
 auth.post(
   '/login',
   (req, res, next) =>
-    req.body?.role === 'Admin'
+    hosted || req.body?.role === 'Admin'
       ? limit(req, res, next)
       : demoLimit(req, res, next),
   async (req, res) => {
-    const parsed = input.safeParse(req.body)
+    const parsed = hosted
+      ? input.options[0]
+          .extend({ role: z.enum(['Admin', 'Viewer']) })
+          .safeParse(req.body)
+      : input.safeParse(req.body)
     if (!parsed.success) return reject(res, null, 400)
     const data = parsed.data
     const where = { email: data.email }
     const select = { ...selection, passwordHash: true }
     let user = await db.user.findUnique({ where, select })
-    if (data.role === 'Admin') {
+    if ('password' in data) {
+      const admin = data.role === 'Admin'
       if (
         !user?.isActive ||
-        user.role.name !== 'ADMIN' ||
+        user.role.name !== (admin ? 'ADMIN' : 'VIEWER') ||
+        (hosted &&
+          user.email !==
+            (admin ? process.env.ADMIN_EMAIL : process.env.RECRUITER_EMAIL)) ||
         user.authenticationType !== 'PASSWORD' ||
         !user.passwordHash ||
         !(await bcrypt.compare(data.password, user.passwordHash))

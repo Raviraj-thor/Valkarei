@@ -14,6 +14,7 @@ export type Profile = {
   role: 'ADMIN' | 'EDITOR' | 'VIEWER'
 }
 export function Login({ enter }: { enter: (p: Profile) => void }) {
+  const hosted = document.documentElement.hasAttribute('data-hosted')
   const [role, setRole] = useState<'Admin' | 'Viewer' | 'Editor'>('Viewer')
   const [error, fail] = useState('')
   const [busy, setBusy] = useState(false)
@@ -67,21 +68,23 @@ export function Login({ enter }: { enter: (p: Profile) => void }) {
           <fieldset disabled={busy}>
             <legend>Choose your role</legend>
             <div className="roles">
-              {(['Admin', 'Editor', 'Viewer'] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={role === r}
-                  onClick={() => {
-                    setRole(r)
-                    fail('')
-                  }}
-                >
-                  {r}
-                </button>
-              ))}
+              {(['Admin', 'Editor', 'Viewer'] as const)
+                .filter((r) => !hosted || r !== 'Editor')
+                .map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={role === r}
+                    onClick={() => {
+                      setRole(r)
+                      fail('')
+                    }}
+                  >
+                    {r}
+                  </button>
+                ))}
             </div>
-            {role !== 'Admin' && (
+            {!hosted && role !== 'Admin' && (
               <label>
                 Full name
                 <div>
@@ -110,7 +113,7 @@ export function Login({ enter }: { enter: (p: Profile) => void }) {
                 />
               </div>
             </label>
-            {role === 'Admin' && (
+            {(hosted || role === 'Admin') && (
               <label>
                 Password
                 <div>
@@ -142,9 +145,11 @@ export function Login({ enter }: { enter: (p: Profile) => void }) {
           </fieldset>
           <small>
             <ShieldCheck />
-            {role === 'Admin'
-              ? 'Administrator access requires a password.'
-              : 'Demo mode · Identity is not verified.'}
+            {hosted
+              ? 'Fictional data · Use your assigned sign-in details.'
+              : role === 'Admin'
+                ? 'Administrator access requires a password.'
+                : 'Demo mode · Identity is not verified.'}
           </small>
         </form>
       </section>

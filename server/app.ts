@@ -13,11 +13,31 @@ import { randomUUID } from 'node:crypto'
 import cookieParser from 'cookie-parser'
 import { Prisma } from '@prisma/client'
 import { z } from 'zod'
-import { db } from './security'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { db, hosted } from './security'
 import { auth } from './auth'
 import { admin } from './admin'
 export const app = express()
 app.disable('x-powered-by')
+if (hosted) {
+  app.set('trust proxy', 1)
+  app.use((req, res, next) => {
+    if (req.path === '/api/health' && req.method === 'GET') return next()
+    if (
+      !req.secure ||
+      req.get('host') !== new URL(process.env.APP_ORIGIN!).host
+    )
+      return res.sendStatus(403)
+    res.set({
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Strict-Transport-Security': 'max-age=31536000',
+    })
+    next()
+  })
+}
 app.use((req, res, next) => {
   res.locals.requestId = randomUUID()
   res.set({ 'Cache-Control': 'no-store', 'X-Request-Id': res.locals.requestId })
@@ -59,6 +79,23 @@ app.use('/api/builder', builder)
 app.use('/api/analytics', analytics)
 app.use('/api/flows', flows)
 app.use('/api', crm)
+if (hosted) {
+  app.use('/api', (_req, res) =>
+    res.status(404).json({ error: 'Unknown API route.' }),
+  )
+  const root = resolve('dist')
+  const html = readFileSync(resolve(root, 'index.html'), 'utf8').replace(
+    '<html ',
+    '<html data-hosted ',
+  )
+  app.get(['/', '/index.html'], (_, res) => res.send(html))
+  app.use(express.static(root, { index: false, redirect: false }))
+  app.get('/{*path}', (req, res) => {
+    if (req.path.startsWith('/assets/') || !req.accepts('html'))
+      return res.sendStatus(404)
+    res.send(html)
+  })
+}
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const errors: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof z.ZodError || err.status === 400 || err.status === 413)
