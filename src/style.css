@@ -1,10 +1,32 @@
 @import 'tailwindcss';
+@theme {
+  /* Branded utility aliases, preserving all existing functional markup. */
+  --color-blue-500: #087f5b;
+  --color-blue-600: #076c4e;
+  --color-blue-700: #06543d;
+  --color-violet-500: #9a7336;
+  --color-slate-100: #eee6d6;
+  --color-slate-200: #d7cdb9;
+  --color-slate-900: #064e3b;
+}
 :root {
+  --emerald: #064e3b;
+  --primary: #087f5b;
+  --brand-dark: #06543d;
+  --beige: #f5efe3;
+  --cream: #fffdf7;
+  --active: #eddcba;
+  --table-head: #f1e9d9;
+  --border: #d7cdb9;
+  --border-strong: #bdb39f;
+  --ink: #183c33;
+  --ink-soft: #3e5146;
+  --muted: #586957;
   font:
     14px 'Inter Variable',
     sans-serif;
-  color: #15223d;
-  background: #f4f6f9;
+  color: var(--ink);
+  background: var(--beige);
 }
 button,
 a {
@@ -15,7 +37,19 @@ a {
 }
 button:hover,
 a:hover {
-  color: #086de2;
+  color: var(--brand-dark);
+}
+input,
+select,
+textarea {
+  accent-color: var(--primary);
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+aside :focus-visible {
+  outline-color: var(--active);
 }
 button:disabled {
   cursor: wait;
@@ -35,7 +69,7 @@ h3 {
   font-size: 16px;
 }
 p {
-  color: #63718a;
+  color: var(--muted);
   line-height: 1.65;
 }
 .login {
@@ -43,13 +77,13 @@ p {
   grid-template-columns: 52% 48%;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at top right, #e6efff, transparent 65%), #f7f9fd;
+    radial-gradient(ellipse at top right, #e2e8d9, transparent 65%), var(--beige);
 }
 .intro {
   background:
-    radial-gradient(ellipse at 30% 80%, #064aa88c, transparent 55%),
-    radial-gradient(ellipse at bottom right, #5727bf99, transparent 53%),
-    linear-gradient(135deg, #0b1220, #0a1e46);
+    radial-gradient(ellipse at 30% 80%, #0f805c8c, transparent 55%),
+    radial-gradient(ellipse at bottom right, #a88d4590, transparent 53%),
+    linear-gradient(135deg, #092c24, var(--emerald));
   color: white;
   display: flex;
   flex-direction: column;
@@ -63,8 +97,8 @@ p {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(#badfff0e 1px, transparent 1px),
-    linear-gradient(90deg, #badfff0e 1px, transparent 1px);
+    linear-gradient(#f4e7ce18 1px, transparent 1px),
+    linear-gradient(90deg, #f4e7ce18 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(transparent, #000);
   pointer-events: none;
@@ -83,12 +117,12 @@ p {
   line-height: 1.13;
 }
 .pitch span {
-  background: linear-gradient(100deg, #50eaff, #529aff 48%, #b491ff);
+  background: linear-gradient(100deg, #e8f4da, #c3dfb9 48%, #f4e4bd);
   background-clip: text;
   color: transparent;
 }
 .pitch p {
-  color: #bbcae5;
+  color: #e0e8d7;
   margin: 22px 10% 0 0;
   font-size: clamp(15px, 1.28vw, 22px);
 }
@@ -98,17 +132,17 @@ p {
 }
 .card,
 dialog {
-  background: white;
-  border: 1px solid #dfe6f0;
+  background: var(--cream);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;
-  box-shadow: 0 2px 5px #17264205;
+  box-shadow: 0 2px 5px #183c3308;
   overflow-wrap: anywhere;
 }
 .sign {
   width: min(100%, 448px);
   padding: clamp(22px, 3vw, 44px);
-  box-shadow: 0 18px 60px #213d7212;
+  box-shadow: 0 18px 60px #183c3312;
   border-radius: 20px;
 }
 .sign > p {
@@ -124,7 +158,7 @@ label {
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: #edf2fa;
+  background: #eee6d6;
   border-radius: 10px;
   margin-top: 9px;
 }
@@ -132,12 +166,12 @@ label {
   flex: 1;
   padding: 10px 0;
   border-radius: 7px;
-  color: #54627b;
+  color: var(--muted);
 }
 .roles [aria-pressed='true'] {
-  background: white;
-  color: #096fdf;
-  box-shadow: 0 1px 5px #10295724;
+  background: var(--cream);
+  color: var(--brand-dark);
+  box-shadow: 0 1px 5px #183c3324;
 }
 label {
   margin-top: 21px;
@@ -150,11 +184,11 @@ label svg {
   position: absolute;
   left: 14px;
   top: 14px;
-  color: #8392aa;
+  color: #73806b;
 }
 input {
   width: 100%;
-  border: 1px solid #ccd6e5;
+  border: 1px solid var(--border-strong);
   border-radius: 9px;
   height: 47px;
   padding: 0 14px;
@@ -165,8 +199,8 @@ label input {
   padding-left: 44px;
 }
 input:focus {
-  outline: 3px solid #0a84ff26;
-  border-color: #0a84ff;
+  outline: 3px solid #087f5b2e;
+  border-color: var(--primary);
 }
 .primary,
 .sign small,
@@ -180,21 +214,21 @@ header,
 }
 .primary {
   margin-top: 26px;
-  background: linear-gradient(110deg, #087df2, #335be8);
+  background: linear-gradient(110deg, var(--primary), var(--emerald));
   color: white;
   width: 100%;
   height: 48px;
   border-radius: 9px;
   justify-content: center;
   font-weight: 600;
-  box-shadow: 0 6px 14px #0a84ff30;
+  box-shadow: 0 6px 14px #087f5b30;
 }
 .primary:hover {
   color: white;
   filter: brightness(0.94);
 }
 small {
-  color: #61728c;
+  color: var(--muted);
   font-size: 12px;
 }
 .sign small {
@@ -215,8 +249,8 @@ aside {
   position: sticky;
   top: 0;
   overflow: auto;
-  background: #0b1630;
-  color: #cbd6eb;
+  background: var(--emerald);
+  color: #f0e6d0;
   padding: 0 12px 16px;
 }
 aside img {
@@ -241,8 +275,8 @@ aside a:hover {
   color: white;
 }
 aside a.active {
-  color: white;
-  background: #136bea;
+  color: var(--emerald);
+  background: var(--active);
 }
 .mini {
   grid-template-columns: 70px 1fr;
@@ -252,25 +286,25 @@ aside a.active {
 }
 header,
 .tabs {
-  background: white;
+  background: var(--cream);
   padding: 0 2vw;
   gap: 1.4vw;
   height: 70px;
-  border-bottom: 1px solid #dfe6f0;
-  color: #475773;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-soft);
 }
 .search {
   margin: auto;
-  background: #f4f6f9;
+  background: var(--beige);
   border-radius: 8px;
   padding: 11px;
   width: 36%;
-  color: #64748b;
+  color: var(--muted);
 }
 header b {
   border-radius: 50%;
-  background: #e9e5ff;
-  color: #6237cb;
+  background: #eadebf;
+  color: var(--emerald);
   width: 34px;
   line-height: 34px;
 }
@@ -288,14 +322,14 @@ header b {
 }
 .tabs .active,
 dialog a:hover {
-  color: #086de2;
-  background: #eef6ff;
-  box-shadow: inset 0 -3px #0a84ff;
+  color: var(--brand-dark);
+  background: var(--active);
+  box-shadow: inset 0 -3px var(--primary);
 }
 .welcome {
   background:
     url(/core.svg) right center/auto 130% no-repeat,
-    linear-gradient(120deg, #11264c, #12378d 65%, #482aa7);
+    linear-gradient(120deg, #063d2e, #086349 65%, #165341);
   padding: 34px;
   border-radius: 15px;
   color: white;
@@ -305,13 +339,13 @@ dialog a:hover {
   max-width: 60%;
 }
 .welcome p {
-  color: #d5e4ff;
+  color: #ecf0db;
   margin-top: 7px;
 }
 .metric svg,
 .empty svg {
-  color: #087aed;
-  background: #e8f3ff;
+  color: var(--brand-dark);
+  background: #e0eee2;
   border-radius: 10px;
   width: 38px;
   height: 38px;
@@ -319,12 +353,12 @@ dialog a:hover {
   margin-bottom: 12px;
 }
 .metric:nth-child(2) svg {
-  color: #7c3aed;
-  background: #f1ebff;
+  color: #866123;
+  background: #f1e5ce;
 }
 .metric:nth-child(3) svg {
-  color: #0894a9;
-  background: #defafd;
+  color: #237269;
+  background: #e1efea;
 }
 .metric:nth-child(4) svg {
   color: #bc640f;
@@ -338,7 +372,7 @@ dialog a:hover {
   display: grid;
   justify-items: center;
   text-align: center;
-  color: #64748b;
+  color: var(--muted);
   padding: 55px 5px;
   gap: 10px;
   font-size: 13px;
@@ -353,7 +387,7 @@ dialog nav {
   margin-top: 12px;
 }
 dialog::backdrop {
-  background: #08173480;
+  background: #092c2490;
 }
 @media (max-width: 980px) {
   .welcome {

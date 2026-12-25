@@ -1,7 +1,7 @@
 .flowbox {
-  background: white;
-  color: #183555;
-  border: 1px solid #d7e1ec;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px;
   min-width: 0;
@@ -19,12 +19,12 @@
 }
 .flowbox small {
   display: block;
-  color: #56708a;
+  color: var(--muted);
   font-size: 12px;
   margin: 5px 0;
 }
 .flowbox article {
-  border-top: 1px solid #dce5ee;
+  border-top: 1px solid var(--border);
   padding: 12px 0;
 }
 .flowbar {
@@ -46,23 +46,27 @@
 .flowbox select {
   font: inherit;
   color: inherit;
-  border: 1px solid #c8d6e3;
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
   padding: 7px 10px;
   max-width: 100%;
-  background: white;
+  background: var(--cream);
   min-height: 34px;
 }
 .flowbox button:not(:disabled) {
   cursor: pointer;
 }
 .flowbox button:hover:not(:disabled) {
-  background: #eef6ff;
-  border-color: #5592dc;
+  background: var(--active);
+  border-color: var(--primary);
 }
-.flowbox button.primary:not(:hover) {
+.flowbox button.primary,
+.flowbox button.primary:hover:not(:disabled) {
   color: white;
-  background: #175ebd;
+  background: var(--primary);
+}
+.flowbox button.primary:hover:not(:disabled) {
+  background: var(--emerald);
 }
 .flowbox button:disabled {
   opacity: 0.45;
@@ -70,7 +74,7 @@
 .flowgrid {
   display: grid;
   grid-template-columns: 154px minmax(0, 1fr) 275px;
-  border: 1px solid #d7e1ec;
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
   height: clamp(540px, 70vh, 850px);
@@ -105,17 +109,17 @@
   margin: 10px 5px;
 }
 .flowcanvas {
-  background: #f3f7fc;
+  background: var(--beige);
   min-height: 0;
 }
 .flowblock {
-  background: white;
-  border: 1px solid #c0d0de;
-  border-left: 5px solid #266fc5;
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid #496f61;
   border-radius: 10px;
   width: 172px;
   padding: 8px 14px;
-  box-shadow: 0 4px 9px #193d610e;
+  box-shadow: 0 4px 9px #183c330e;
 }
 .flowblock.Start,
 .flowblock.End {
@@ -128,12 +132,12 @@
   border-left-color: #bb2649;
 }
 .selected .flowblock {
-  outline: 2px solid #488eda;
+  outline: 2px solid var(--brand-dark);
 }
 .flowblock .react-flow__handle {
   width: 11px;
   height: 11px;
-  background: #23579b;
+  background: var(--emerald);
 }
 .flowbox [role='alert'] {
   color: #ac2340;
@@ -142,7 +146,7 @@
 }
 .flowbox [role='status'] {
   padding: 10px;
-  background: #edf5ff;
+  background: #e0eee2;
 }
 @media (max-width: 950px) {
   .flowgrid {

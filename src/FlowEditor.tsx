@@ -262,7 +262,7 @@ export function FlowEditor({
                   label:
                     x.kind === 'Decision' ? (k === 'next' ? 'Yes' : 'No') : '',
                   markerEnd: { type: MarkerType.ArrowClosed },
-                  style: { stroke: '#4475a2', strokeWidth: 2 },
+                  style: { stroke: '#657664', strokeWidth: 2 },
                 })),
             )}
             onNodeClick={(_, x) => select(x.id)}

@@ -335,8 +335,8 @@ function DataPanel({
   )
 }
 const colors = [
-  '#1474da',
-  '#16a58a',
+  '#087f5b',
+  '#3b87a0',
   '#7663d8',
   '#db8a22',
   '#d54d75',
@@ -413,7 +413,7 @@ function Dashboard({ b }: { b: Block }) {
         >
           <polyline
             fill="none"
-            stroke="#1474da"
+            stroke="#087f5b"
             strokeWidth="3"
             points={points.join(' ')}
           />

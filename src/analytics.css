@@ -1,5 +1,5 @@
 .ra {
-  color: #173453;
+  color: var(--ink);
   min-width: 0;
   font-size: 14px;
   overflow-wrap: anywhere;
@@ -24,16 +24,16 @@
 }
 .ra-icon {
   padding: 12px;
-  background: #d9edff;
-  color: #1b62bc;
+  background: #e0eee2;
+  color: var(--brand-dark);
   border-radius: 14px;
 }
 .ra article {
-  background: white;
-  border: 1px solid #d7e1eb;
+  background: var(--cream);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 3px 9px #24457006;
+  box-shadow: 0 3px 9px #183c3308;
 }
 .ra h2,
 .ra-number {
@@ -48,7 +48,7 @@
 }
 .ra small {
   display: block;
-  color: #5c738b;
+  color: var(--muted);
   font-size: 12px;
   margin: 4px 0;
 }
@@ -58,8 +58,8 @@
 .ra textarea {
   font: inherit;
   color: inherit;
-  background: white;
-  border: 1px solid #cbd9e7;
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
   padding: 7px 10px;
   max-width: 100%;
@@ -73,16 +73,16 @@
   font-weight: 550;
 }
 .ra button:hover:enabled {
-  border-color: #2470bd;
-  background: #f0f7ff;
+  border-color: var(--primary);
+  background: var(--active);
 }
 .ra button.accent {
-  background: #175ebd;
+  background: var(--primary);
   color: white;
-  border-color: #175ebd;
+  border-color: var(--primary);
 }
 .ra button.accent:hover:enabled {
-  background: #124783;
+  background: var(--emerald);
 }
 .ra button:disabled {
   opacity: 0.55;
@@ -132,9 +132,9 @@
 }
 .ra-pill {
   border-radius: 9px;
-  background: #e8f2ff;
+  background: #e0eee2;
   padding: 5px 9px;
-  color: #225b92;
+  color: var(--brand-dark);
 }
 .ra-pill button {
   background: transparent;
@@ -154,19 +154,19 @@
 .ra td,
 .ra th {
   padding: 10px;
-  border-bottom: 1px solid #e1eaf3;
+  border-bottom: 1px solid var(--border);
   max-width: 350px;
   text-overflow: ellipsis;
   overflow: hidden;
 }
 .ra th {
-  background: #f1f6fb;
+  background: var(--table-head);
   position: sticky;
   top: 0;
 }
 .ra-number {
   font-size: 32px;
-  color: #1964a4;
+  color: var(--brand-dark);
 }
 .ra-plot svg {
   height: auto;
@@ -174,7 +174,7 @@
   width: 100%;
   max-height: 330px;
   font-size: 12px;
-  fill: #506984;
+  fill: var(--ink-soft);
 }
 .ra figcaption {
   font-size: 12px;

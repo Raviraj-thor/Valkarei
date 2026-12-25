@@ -21,8 +21,8 @@
 .ab :is(input:not([type='checkbox']), select, textarea),
 .ab-output :is(input, select) {
   height: 37px;
-  background: white;
-  border: 1px solid #cbd7e5;
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
   padding: 7px 10px;
   width: auto;
@@ -37,7 +37,7 @@
 .ab-output small {
   display: block;
   font-size: 12px;
-  color: #657893;
+  color: var(--muted);
 }
 .ab label,
 .ab-output label {
@@ -49,7 +49,7 @@
 .ab input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: #096ee1;
+  accent-color: var(--primary);
   margin-right: 7px;
   vertical-align: middle;
 }
@@ -61,15 +61,15 @@
   padding: 7px;
   font-weight: 550;
   font-size: 13px;
-  color: #215c9c;
+  color: var(--brand-dark);
   border-radius: 6px;
 }
 .ab button:not(.crm-btn):hover,
 .ab-output button:hover,
 .ab button[aria-pressed='true'],
 .ab-output button[aria-pressed='true'] {
-  background: #e6f1ff;
-  color: #065ebc;
+  background: var(--active);
+  color: var(--emerald);
 }
 .ab button:disabled,
 .ab-output button:disabled {
@@ -85,13 +85,13 @@
 .ab :is(th, td),
 .ab-output :is(th, td) {
   padding: 11px;
-  border-bottom: 1px solid #e1e9f4;
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 .ab th,
 .ab-output th {
-  background: #f2f6fc;
-  color: #4d6079;
+  background: var(--table-head);
+  color: var(--ink-soft);
 }
 .ab [role='alert'],
 .ab-output [role='alert'] {
@@ -107,7 +107,7 @@ dialog.ab-editor {
   width: min(1620px, 98vw);
   max-width: 98vw;
   max-height: 97dvh;
-  background: #f3f6fb;
+  background: var(--beige);
   padding: 16px;
 }
 .ab-editor .ab-tools {
@@ -126,8 +126,8 @@ dialog.ab-editor {
 .ab-side,
 .ab-preview {
   padding: 14px;
-  border: 1px solid #d6e0ed;
-  background: white;
+  border: 1px solid var(--border);
+  background: var(--cream);
   border-radius: 10px;
 }
 .ab-side :is(select, input:not([type='checkbox']), textarea) {
@@ -142,23 +142,23 @@ dialog.ab-editor {
 .ab-output summary {
   padding: 10px 2px;
   cursor: pointer;
-  color: #384d6b;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 650;
 }
 .ab-option {
-  border-bottom: 1px solid #edf1f6;
+  border-bottom: 1px solid var(--border);
 }
 .ab-option button:last-child {
   flex: 1;
   text-align: left;
   justify-content: space-between;
-  color: #274264;
+  color: var(--ink);
 }
 .ab .ab-handle {
   cursor: grab;
   touch-action: none;
-  color: #7489a6;
+  color: #73806b;
   padding: 4px;
 }
 .ab-editor button svg {
@@ -171,7 +171,7 @@ dialog.ab-editor {
   text-align: left;
   align-items: start;
   flex-direction: column;
-  color: #243d61;
+  color: var(--ink);
 }
 .ab-strip {
   gap: 1px;
@@ -181,36 +181,36 @@ dialog.ab-editor {
   min-width: 55px;
 }
 .ab-node {
-  background: white;
-  border: 1px solid #d4dfed;
+  background: var(--cream);
+  border: 1px solid var(--border);
   border-radius: 9px;
   padding: 7px;
 }
 .ab-node.selected {
-  border-color: #1474da;
-  box-shadow: 0 0 0 2px #cfe5ff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px #d8e9dd;
 }
 .ab-outline {
   margin-left: 8px;
-  border-left: 1px solid #dce4ee;
+  border-left: 1px solid var(--border);
   padding-left: 5px;
 }
 .ab-canvas {
   padding: 3px 5px;
-  background-image: radial-gradient(#d6dfed 0.8px, transparent 1px);
+  background-image: radial-gradient(var(--border) 0.8px, transparent 1px);
   background-size: 15px 15px;
 }
 .ab-drop.over {
-  outline: 2px solid #1474da;
-  background: #def2ff;
+  outline: 2px solid var(--primary);
+  background: #e0eee2;
   border-radius: 7px;
 }
 .ab .ab-target {
   width: 100%;
   justify-content: center;
-  border: 1px dashed #91acce;
+  border: 1px dashed var(--border-strong);
   min-height: 58px;
-  background: #ffffffa6;
+  background: #fffdf7a6;
 }
 .ab [data-device] {
   margin: auto;
@@ -260,8 +260,8 @@ dialog.ab-editor {
   }
 }
 .ab-tile {
-  background: white;
-  border: 1px solid #dce5f1;
+  background: var(--cream);
+  border: 1px solid var(--border);
   border-radius: 11px;
   padding: 16px;
   overflow: auto;
@@ -283,11 +283,11 @@ dialog.ab-editor {
   background: #fff8e9;
 }
 .ab-raised {
-  box-shadow: 0 4px 16px #13356112;
+  box-shadow: 0 4px 16px #183c3312;
 }
 .ab-metric {
   font-size: clamp(22px, 2vw, 34px);
-  color: #1457a3;
+  color: var(--brand-dark);
   font-variant-numeric: tabular-nums;
 }
 .ab-bar {
@@ -307,7 +307,7 @@ dialog.ab-editor {
 .ab-pie strong {
   display: grid;
   place-items: center;
-  background: white;
+  background: var(--cream);
   border-radius: 50%;
   width: 65%;
   height: 65%;

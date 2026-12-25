@@ -20,8 +20,8 @@
   min-height: 110px;
 }
 .objects input[readonly] {
-  background: #f4f6f9 !important;
-  color: #51627c;
+  background: var(--beige) !important;
+  color: var(--muted);
 }
 .objects .crm-form small {
   font-weight: 400;

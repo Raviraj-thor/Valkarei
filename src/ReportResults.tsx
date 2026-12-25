@@ -1,7 +1,7 @@
 import type { Result, Widget, Board } from './analyticsModel'
 const palette = [
-  '#2368ca',
-  '#09958c',
+  '#087f5b',
+  '#3b87a0',
   '#7a54cf',
   '#d78420',
   '#cb5078',
@@ -88,7 +88,7 @@ export function Plot({
           <>
             {[0, 0.5, 1].map((a) => (
               <g key={a}>
-                <path d={'M70 ' + (20 + a * 158) + 'h510'} stroke="#dde6ef" />
+                <path d={'M70 ' + (20 + a * 158) + 'h510'} stroke="#e4dbc8" />
                 <text x="64" y={24 + a * 158} textAnchor="end">
                   {Intl.NumberFormat(undefined, { notation: 'compact' }).format(
                     max - a * (max - min),
@@ -96,7 +96,7 @@ export function Plot({
                 </text>
               </g>
             ))}
-            <path d={'M70 ' + y(0) + 'h510'} stroke="#91a6c0" />
+            <path d={'M70 ' + y(0) + 'h510'} stroke="#a89b83" />
             {labels.map(
               (l, i) =>
                 i % Math.ceil(labels.length / 6) === 0 && (

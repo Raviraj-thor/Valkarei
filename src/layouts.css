@@ -4,8 +4,8 @@
 }
 .layout-group h3 {
   font-size: 14px;
-  background: #eef3fa;
-  color: #253d60;
+  background: var(--table-head);
+  color: var(--ink);
   border-radius: 6px;
   padding: 10px 14px;
   margin-bottom: 14px;
@@ -29,10 +29,10 @@
   opacity: 0.72;
 }
 .layout-grid fieldset:disabled :is(input, select, textarea) {
-  background: #f1f5f9;
+  background: var(--beige);
 }
 .layout-grid small {
-  color: #526a89;
+  color: var(--muted);
 }
 @media (min-width: 641px) {
   .layout-grid[data-columns='2'] {
@@ -68,13 +68,13 @@
 .pl-props > button,
 .pl-strip button {
   font-size: 13px;
-  color: #175eb0;
+  color: var(--brand-dark);
   font-weight: 600;
   padding: 7px;
   border-radius: 6px;
 }
 .pl button:not(.crm-btn):hover {
-  background: #eaf3ff;
+  background: var(--active);
 }
 .pl button:disabled {
   opacity: 0.45;
@@ -92,18 +92,18 @@
 .pl th,
 .pl td {
   padding: 13px 10px;
-  border-bottom: 1px solid #e2e9f0;
+  border-bottom: 1px solid var(--border);
 }
 .pl th {
-  background: #f6f8fb;
-  color: #526584;
+  background: var(--table-head);
+  color: var(--ink-soft);
 }
 .pl td:last-child {
   min-width: 250px;
 }
 .pl :is(input:not([type='checkbox']), select) {
-  background: white;
-  border: 1px solid #cbd6e6;
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
   padding: 9px;
   max-width: 100%;
@@ -125,7 +125,7 @@
   margin: 0;
   padding: 0;
   cursor: pointer;
-  accent-color: #086de2;
+  accent-color: var(--brand-dark);
   vertical-align: middle;
 }
 .pl [role='alert'] {
@@ -141,7 +141,7 @@ dialog.pl-editor {
   width: min(1460px, 97vw);
   max-width: 98vw;
   max-height: 96dvh;
-  background: #f5f8fc;
+  background: var(--beige);
   padding: 18px;
 }
 .pl-editor .pl-head {
@@ -150,12 +150,12 @@ dialog.pl-editor {
 .pl-editor small {
   display: block;
   font-size: 12px;
-  color: #647795;
+  color: var(--muted);
 }
 .pl .pl-editor input.pl-name {
   font-size: 18px;
   font-weight: 650;
-  color: #12294b;
+  color: var(--ink);
   margin-top: 5px;
   height: 40px;
 }
@@ -166,8 +166,8 @@ dialog.pl-editor {
 }
 .pl-pane,
 .pl-block {
-  background: white;
-  border: 1px solid #dce4ee;
+  background: var(--cream);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px;
   min-width: 0;
@@ -198,11 +198,11 @@ dialog.pl-editor {
   margin: 12px 2px;
 }
 .pl-current {
-  border-color: #4e99ee;
-  box-shadow: 0 0 0 2px #e2eeff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px #d8e9dd;
 }
 .pl-strip {
-  background: #eef4fc;
+  background: var(--table-head);
   padding: 5px;
   border-radius: 7px;
   margin-bottom: 12px;
@@ -210,13 +210,13 @@ dialog.pl-editor {
 .pl-strip button:nth-child(2) {
   flex: 1;
   text-align: left;
-  color: #193c65;
+  color: var(--ink);
 }
 .pl-item {
-  border: 1px solid #dce4ee;
+  border: 1px solid var(--border);
   border-radius: 7px;
   padding: 6px;
-  background: white;
+  background: var(--cream);
   font-size: 13px;
   min-height: 56px;
 }
@@ -237,23 +237,23 @@ dialog.pl-editor {
 .pl-grip {
   cursor: grab;
   touch-action: none;
-  color: #7188a3;
+  color: #73806b;
   padding: 4px;
 }
 .pl-chosen {
-  border-color: #1679ed;
-  background: #edf6ff;
+  border-color: var(--primary);
+  background: #e0eee2;
 }
 .pl-over {
-  outline: 2px solid #1679ed;
+  outline: 2px solid var(--primary);
   border-radius: 7px;
 }
 .pl-target {
   width: 100%;
   padding: 12px;
-  border: 1px dashed #b4c6dd;
+  border: 1px dashed var(--border-strong);
   margin-top: 12px;
-  color: #526888;
+  color: var(--muted);
   font-size: 12px;
   border-radius: 7px;
 }
